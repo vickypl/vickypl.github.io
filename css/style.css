@@ -1001,6 +1001,9 @@ footer {
     gap: 0;
     padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
     border-bottom: 1px solid var(--hairline);
+    max-height: calc(100svh - var(--nav-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: rgba(22, 22, 23, 0.94);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
