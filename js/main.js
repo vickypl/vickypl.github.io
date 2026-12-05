@@ -296,61 +296,12 @@ function initSpotlight() {
 
 function initSpaceAudio() {
   const toggle = document.querySelector(".space-audio-toggle");
-  if (!toggle) return;
+  spaceAudio = document.getElementById("space-hum");
+  if (!toggle || !spaceAudio) return;
 
-  // Initialize the HTML5 Audio element for hum_sound.mp3
-  spaceAudio = new Audio("hum_sound.mp3");
-  spaceAudio.loop = true;
-  spaceAudio.volume = 0; // Start at 0, fade in smoothly
-
-  let isFading = false;
-  let fadeInterval = null;
-  const targetVolume = 0.35; // A pleasant, non-obtrusive background level
-
-  const fadeIn = () => {
-    if (isFading) clearInterval(fadeInterval);
-    isFading = true;
-    let vol = spaceAudio.volume;
-    fadeInterval = setInterval(() => {
-      vol = Math.min(targetVolume, vol + 0.05);
-      spaceAudio.volume = vol;
-      if (vol >= targetVolume) {
-        clearInterval(fadeInterval);
-        isFading = false;
-      }
-    }, 100);
-  };
-
-  const fadeOut = () => {
-    if (isFading) clearInterval(fadeInterval);
-    isFading = true;
-    let vol = spaceAudio.volume;
-    fadeInterval = setInterval(() => {
-      vol = Math.max(0, vol - 0.05);
-      spaceAudio.volume = vol;
-      if (vol <= 0) {
-        clearInterval(fadeInterval);
-        spaceAudio.pause();
-        isFading = false;
-      }
-    }, 100);
-  };
-
-  const playAudio = async () => {
-    try {
-      await spaceAudio.play();
-      fadeIn();
-      updateToggleState(true);
-      removeInteractionListeners();
-    } catch (err) {
-      console.log("Audio play blocked, waiting for user interaction:", err);
-    }
-  };
-
-  const pauseAudio = () => {
-    fadeOut();
-    updateToggleState(false);
-  };
+  const targetVolume = 0.35;
+  let wantsPlaying = false;
+  let fadeTimer = 0;
 
   const updateToggleState = (isPlaying) => {
     toggle.setAttribute("aria-pressed", String(isPlaying));
@@ -360,47 +311,56 @@ function initSpaceAudio() {
     icon?.classList.toggle("fa-volume-xmark", !isPlaying);
   };
 
-  // Toggle button click handler
-  toggle.addEventListener("click", (event) => {
-    event.stopPropagation(); // Prevent event bubbling from triggering window autoplay
-    removeInteractionListeners(); // User interacted directly, remove fallback listeners
-    if (spaceAudio.paused) {
-      playAudio();
+  const fadeTo = (target, done) => {
+    clearInterval(fadeTimer);
+    const from = spaceAudio.volume;
+    const start = performance.now();
+    const duration = 700;
+    fadeTimer = setInterval(() => {
+      const t = Math.min(1, Math.max(0, (performance.now() - start) / duration));
+      spaceAudio.volume = Math.min(1, Math.max(0, from + (target - from) * t));
+      if (t >= 1) {
+        clearInterval(fadeTimer);
+        done?.();
+      }
+    }, 30);
+  };
+
+  const play = () => {
+    wantsPlaying = true;
+    updateToggleState(true);
+    if (spaceAudio.paused) spaceAudio.volume = 0;
+    const attempt = spaceAudio.play();
+    const onPlaying = () => {
+      if (wantsPlaying) fadeTo(targetVolume);
+    };
+    if (attempt && typeof attempt.then === "function") {
+      attempt.then(onPlaying).catch((err) => {
+        console.warn("Deep space hum could not start:", err);
+        wantsPlaying = false;
+        updateToggleState(false);
+      });
     } else {
-      pauseAudio();
+      onPlaying();
+    }
+  };
+
+  const stop = () => {
+    wantsPlaying = false;
+    updateToggleState(false);
+    fadeTo(0, () => {
+      if (!wantsPlaying) spaceAudio.pause();
+    });
+  };
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (wantsPlaying) {
+      stop();
+    } else {
+      play();
     }
   });
-
-  // Fallback autoplay triggers
-  const tryAutoplay = async () => {
-    // If already playing or user has interacted, skip
-    if (!spaceAudio.paused || toggle.getAttribute("aria-pressed") === "true") {
-      removeInteractionListeners();
-      return;
-    }
-    try {
-      await spaceAudio.play();
-      fadeIn();
-      updateToggleState(true);
-      removeInteractionListeners();
-    } catch (err) {
-      // expected if blocked by browser policy
-    }
-  };
-
-  const removeInteractionListeners = () => {
-    window.removeEventListener("click", tryAutoplay);
-    window.removeEventListener("touchstart", tryAutoplay);
-    window.removeEventListener("keydown", tryAutoplay);
-  };
-
-  // Try playing immediately in case browser has relaxed policies
-  tryAutoplay();
-
-  // Otherwise, play on first user interaction
-  window.addEventListener("click", tryAutoplay);
-  window.addEventListener("touchstart", tryAutoplay);
-  window.addEventListener("keydown", tryAutoplay);
 }
 
 function initThreeExperience() {
