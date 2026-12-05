@@ -392,7 +392,8 @@ header.site-shell {
 
 .hero h1 .word {
   display: inline-block;
-  white-space: pre;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .hero h1 .text-gradient .word,
