@@ -122,6 +122,13 @@ function initCommonUi() {
     });
   });
 
+  navLinks?.querySelectorAll('a:not([href^="#"])').forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      navToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
   const sections = [...document.querySelectorAll("main section[id]")];
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
