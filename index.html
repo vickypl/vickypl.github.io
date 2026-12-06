@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <script>document.documentElement.classList.remove("no-js");</script>
   <meta name="description" content="Vikas Panchal - Backend Software Engineer specializing in scalable distributed systems, microservices, and high-throughput data platforms." />
   <title>Vikas Panchal | Backend Software Engineer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230f172a%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%236EE7B7%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27%3EVP%3C/text%3E%3C/svg%3E" />
@@ -11,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link href="https://unpkg.com/lenis@1.1.13/dist/lenis.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
 
@@ -35,7 +37,9 @@
 
   <canvas id="webgl" aria-hidden="true"></canvas>
   <div class="noise" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="skill-tooltip" role="status" aria-live="polite"></div>
+  <audio id="space-hum" src="hum_sound.mp3" loop preload="auto"></audio>
   <button class="space-audio-toggle" type="button" aria-pressed="false" aria-label="Play deep space ambient hum">
     <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
     <span>Deep space hum</span>
@@ -48,7 +52,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
           <i class="fa-solid fa-bars"></i>
         </button>
-        <ul class="nav-links" id="mainNav">
+        <ul class="nav-links" id="mainNav" data-lenis-prevent>
           <li><a class="nav-link active" href="#home">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#skills">Skills</a></li>
@@ -65,10 +69,15 @@
   <main class="site-shell">
     <section id="home" class="section hero">
       <div class="container hero-overlay">
-        <div class="hero-grid" data-aos="fade-up">
+        <div class="hero-grid">
           <p class="eyebrow">Backend Engineer · Bengaluru, Karnataka</p>
-          <h1 data-text="I build distributed backend systems for scale, consistency, and fault tolerance."></h1>
+          <h1>I build distributed backend systems for <span class="text-gradient">scale, consistency, and fault tolerance.</span></h1>
           <p class="lead-copy">Backend Engineer specializing in Golang, Java, distributed systems, microservices, Kafka, Cassandra, Redis, and high-throughput scalable systems.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-accent">View Work</a>
+            <a href="#contact" class="btn">Contact Me</a>
+            <a href="https://drive.google.com/file/d/1emEfT1MFwB7tc7A1DjG8THz_fBm9dC3P/view" class="btn btn-outline-accent" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i>Download Resume</a>
+          </div>
           <div class="impact-strip" aria-label="Impact at a glance">
             <span><strong>200M+</strong> users served</span>
             <span><strong>150K+</strong> requests/min</span>
@@ -76,39 +85,35 @@
             <span><strong>99.95%</strong> data accuracy</span>
             <span><strong>97%</strong> fewer external API calls</span>
           </div>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-accent"><i class="fa-solid fa-diagram-project"></i>View Work</a>
-            <a href="#contact" class="btn"><i class="fa-solid fa-paper-plane"></i>Contact Me</a>
-            <a href="https://drive.google.com/file/d/1emEfT1MFwB7tc7A1DjG8THz_fBm9dC3P/view" class="btn btn-outline-accent" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i>Download Resume</a>
-          </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
     </section>
 
     <section id="about" class="section">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-reveal>
           <p class="eyebrow">About</p>
-          <h2>About Me</h2>
+          <h2>Engineering for <span class="text-gradient">scale.</span></h2>
         </div>
         <div class="about-grid">
-          <div class="profile-photo-wrap" data-aos="zoom-in">
+          <div class="profile-photo-wrap" data-reveal="zoom">
             <img src="assets/profile.jpg" class="profile-photo" alt="Portrait of Vikas Panchal" />
           </div>
-          <div class="bio-copy" data-aos="fade-left">
+          <div class="bio-copy" data-reveal>
             <p>I build distributed systems at scale. At Zopsmart, my work supports systems serving 200M+ users, handling 150K+ requests/min, and processing 10M+ events/day across microservices, Kafka-driven workflows, Cassandra, PostgreSQL, Redis, and high-throughput Go concurrency.</p>
             <p>I engineered a resilient ETL pipeline that migrated 200M+ records with 99.95% data accuracy, zero data loss, and minimal downtime; built event-driven microservices with near-zero lag; reduced external API dependency calls by 97% with optimized caching; and designed orchestration layers for cross-service data consistency.</p>
             <p>I also bring an application-security lens from earlier cyber security work with OWASP, secure coding, Linux/Windows hardening, and automation into backend architecture, performance tuning, capacity planning, CI/CD automation, and observability with Grafana, Datadog, and Dynatrace.</p>
-            <div class="metrics">
-              <article class="metric-card">
+            <div class="metrics" data-reveal-stagger>
+              <article class="metric-card" data-reveal data-spotlight>
                 <h3>2022–Present</h3>
                 <p>Software Engineer, Zopsmart</p>
               </article>
-              <article class="metric-card">
+              <article class="metric-card" data-reveal data-spotlight>
                 <h3>200M+</h3>
                 <p>Records Migrated</p>
               </article>
-              <article class="metric-card">
+              <article class="metric-card" data-reveal data-spotlight>
                 <h3>150K+/min</h3>
                 <p>Request Throughput</p>
               </article>
@@ -119,26 +124,30 @@
     </section>
 
     <section id="skills" class="section skills-section">
-      <div class="container skills-content" data-aos="fade-up">
-        <div class="section-title skills-title">
+      <div class="container skills-content">
+        <div class="section-title skills-title" data-reveal>
           <p class="eyebrow">Systems Toolkit</p>
-          <h2>Skills</h2>
+          <h2>The toolkit.</h2>
           <p class="section-intro">A practical toolkit for designing dependable services, moving data safely, and operating systems at scale.</p>
         </div>
-        <div class="skills-grid" aria-label="Technical skills">
-          <article class="skill-card">
+        <div class="skills-grid" aria-label="Technical skills" data-reveal-stagger>
+          <article class="skill-card" data-reveal data-spotlight>
+            <span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
             <h3>Languages</h3>
             <p>Go, Java, SQL, Bash</p>
           </article>
-          <article class="skill-card">
+          <article class="skill-card" data-reveal data-spotlight>
+            <span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
             <h3>Data stores</h3>
             <p>PostgreSQL, Cassandra, Redis, Yugabyte, Oracle, MySQL, MongoDB</p>
           </article>
-          <article class="skill-card">
+          <article class="skill-card" data-reveal data-spotlight>
+            <span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span>
             <h3>Cloud &amp; delivery</h3>
             <p>AWS, Docker, Kubernetes, CI/CD, Harness, Rancher</p>
           </article>
-          <article class="skill-card">
+          <article class="skill-card" data-reveal data-spotlight>
+            <span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span>
             <h3>Architecture</h3>
             <p>Microservices, event-driven systems, caching, API design, system design</p>
           </article>
@@ -148,14 +157,16 @@
 
     <section id="experience" class="section">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-reveal>
           <p class="eyebrow">Experience</p>
-          <h2>Experience</h2>
+          <h2>Where I&rsquo;ve <span class="text-gradient">shipped.</span></h2>
         </div>
         <div class="timeline-layout">
-          <article class="timeline-item" data-aos="fade-right">
-            <h3>Software Engineer · Zopsmart</h3>
-            <p class="timeline-meta">July 2022 – Present · Bengaluru, Karnataka</p>
+          <article class="timeline-item" data-reveal data-spotlight>
+            <div class="timeline-head">
+              <h3>Software Engineer<span>Zopsmart</span></h3>
+              <p class="timeline-meta">July 2022 – Present · Bengaluru, Karnataka</p>
+            </div>
             <ul>
               <li>Engineered and scaled distributed microservices serving 200M+ users and handling 150K+ requests/min with high availability and low-latency performance.</li>
               <li>Built high-throughput event-driven services in Golang with Kafka and Cassandra, processing 10M+ events/day at near-zero lag using goroutines and worker pools.</li>
@@ -168,9 +179,11 @@
               <li>Contributed to system design reviews, code reviews, and mentoring on distributed systems, testing, and performance best practices.</li>
             </ul>
           </article>
-          <article class="timeline-item" data-aos="fade-left">
-            <h3>SDE Intern · Zopsmart</h3>
-            <p class="timeline-meta">January 2022 – June 2022 · Bengaluru, Karnataka</p>
+          <article class="timeline-item" data-reveal data-spotlight>
+            <div class="timeline-head">
+              <h3>SDE Intern<span>Zopsmart</span></h3>
+              <p class="timeline-meta">January 2022 – June 2022 · Bengaluru, Karnataka</p>
+            </div>
             <ul>
               <li>Built production-grade backend services in Go within a microservices architecture handling real-world, high-concurrency workloads.</li>
               <li>Designed scalable RESTful APIs integrated with relational and NoSQL databases.</li>
@@ -180,9 +193,11 @@
               <li>Worked cross-functionally in Agile code reviews, sprint planning, and technical discussions.</li>
             </ul>
           </article>
-          <article class="timeline-item" data-aos="fade-right">
-            <h3>Software Engineer Trainee · SIS</h3>
-            <p class="timeline-meta">September 2019 – September 2020 · Raipur</p>
+          <article class="timeline-item" data-reveal data-spotlight>
+            <div class="timeline-head">
+              <h3>Software Engineer Trainee<span>SIS</span></h3>
+              <p class="timeline-meta">September 2019 – September 2020 · Raipur</p>
+            </div>
             <ul>
               <li>Built a full-stack course management system with 3 user roles and 10+ modules using OOP, MVC, and Factory and Singleton design patterns.</li>
               <li>Developed backend services in Java with JDBC and Oracle DB.</li>
@@ -191,9 +206,11 @@
               <li>Deployed the system on AWS EC2 with hands-on Linux and production setup.</li>
             </ul>
           </article>
-          <article class="timeline-item" data-aos="fade-left">
-            <h3>Cyber Security · Armour Infosec Private Limited</h3>
-            <p class="timeline-meta">August 2016 – September 2017 · Indore</p>
+          <article class="timeline-item" data-reveal data-spotlight>
+            <div class="timeline-head">
+              <h3>Cyber Security<span>Armour Infosec Private Limited</span></h3>
+              <p class="timeline-meta">August 2016 – September 2017 · Indore</p>
+            </div>
             <ul>
               <li>Worked hands-on with OWASP Top 10 risks including SQL injection and XSS, plus secure coding practices for input validation, output encoding, and authentication controls.</li>
               <li>Worked across Linux and Windows environments for system-level security and access control.</li>
@@ -207,12 +224,13 @@
 
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-reveal>
           <p class="eyebrow">Projects</p>
-          <h2>Projects</h2>
+          <h2>Selected work.</h2>
         </div>
-        <div class="projects-grid">
-          <article class="project-card" data-aos="zoom-in">
+        <div class="projects-grid" data-reveal-stagger>
+          <article class="project-card" data-reveal data-spotlight>
+            <span class="project-icon" aria-hidden="true"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
             <h3>Large-scale ETL Pipeline</h3>
             <p>Resilient ETL pipeline built across microservices to migrate 200M+ records with 99.95% data accuracy, zero data loss, and minimal downtime.</p>
             <div class="tags">
@@ -227,7 +245,8 @@
               <a href="#contact">Case Study</a>
             </div>
           </article>
-          <article class="project-card" data-aos="zoom-in">
+          <article class="project-card" data-reveal data-spotlight>
+            <span class="project-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
             <h3>Event-driven Sync Services</h3>
             <p>Golang services using Kafka and Cassandra to process 10M+ events/day at near-zero lag through optimized goroutines, worker pools, and consistency-focused orchestration.</p>
             <div class="tags">
@@ -247,11 +266,11 @@
 
     <section id="education" class="section compact">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-reveal>
           <p class="eyebrow">Education</p>
-          <h2>Education</h2>
+          <h2>Education.</h2>
         </div>
-        <article class="education-card" data-aos="fade-up">
+        <article class="education-card" data-reveal data-spotlight>
           <h3>Master's in Computer Applications (M.C.A.)</h3>
           <p>National Institute of Technology (NIT) Raipur · Computer Applications · 2019–2022</p>
           <p class="small-muted">Languages: Hindi (native), English (full professional)</p>
@@ -261,9 +280,9 @@
 
     <section id="contact" class="section compact">
       <div class="container">
-        <article class="contact-card" data-aos="fade-left">
+        <article class="contact-card" data-reveal data-spotlight>
           <p class="eyebrow">Contact</p>
-          <h2>Contact</h2>
+          <h2>Let&rsquo;s build something <span class="text-gradient">reliable.</span></h2>
           <p>I'm open to backend engineering opportunities focused on distributed systems, platform reliability, data-intensive applications, and security-conscious backend architecture.</p>
           <div class="social-links">
             <a href="mailto:vikaspanchal.dev@gmail.com"><i class="fa-solid fa-envelope"></i> vikaspanchal.dev@gmail.com</a>
@@ -271,20 +290,19 @@
             <a href="https://www.linkedin.com/in/vicky-pl/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
             <a href="https://github.com/vickypl" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
           </div>
-          <a class="btn btn-accent" href="mailto:vikaspanchal.dev@gmail.com"><i class="fa-solid fa-envelope"></i>Let's Talk</a>
+          <a class="btn btn-accent" href="mailto:vikaspanchal.dev@gmail.com">Let's Talk</a>
         </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <small>© <span id="year">2024</span> Vikas Panchal</small>
+    <small>Copyright © <span id="year">2024</span> Vikas Panchal. Designed and built in Bengaluru.</small>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
